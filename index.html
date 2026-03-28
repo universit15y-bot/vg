@@ -1,0 +1,48 @@
+mport time
+
+# محاكاة قارئ بطاقة
+class CardReader:
+    def read_card(self):
+        card_number = input("أدخل رقم البطاقة: ")
+        return card_number
+
+# محاكاة نظام الدفع
+class PaymentSystem:
+    def init(self, rate_per_hour=2.0):
+        self.rate_per_hour = rate_per_hour
+
+    def charge(self, card_number, hours):
+        amount = self.rate_per_hour * hours
+        # هنا يتم الربط مع بوابة دفع حقيقية مثل MasterCard API
+        print(f"تم استقطاع {amount} دولار من البطاقة {card_number}")
+        return True
+
+# محاكاة باب الكراج
+class GarageDoor:
+    def open(self):
+        print("🚗 الباب يفتح الآن...")
+        time.sleep(2)
+        print("✅ الباب مفتوح")
+
+    def close(self):
+        print("🚪 الباب يغلق الآن...")
+        time.sleep(2)
+        print("✅ الباب مغلق")
+
+# النظام الرئيسي
+def main():
+    reader = CardReader()
+    payment = PaymentSystem(rate_per_hour=3.0)  # 3 دولار لكل ساعة
+    door = GarageDoor()
+
+    print("مرحبًا بك في نظام الكراج الذكي")
+    card = reader.read_card()
+
+    hours = float(input("أدخل عدد الساعات المراد دفعها: "))
+    if payment.charge(card, hours):
+        door.open()
+        time.sleep(5)  # انتظار السيارة تمر
+        door.close()
+
+if name == "main":
+    main()
